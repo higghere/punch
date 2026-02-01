@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritual Duel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            background: #000;
+            font-family: 'Courier New', monospace;
+        }
+        
+        #renderCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            outline: none;
+        }
+        
+        #ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            color: #fff;
+        }
+        
+        #stamina-container {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+        }
+        
+        #stamina-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #666;
+            position: relative;
+        }
+        
+        #stamina-fill {
+            height: 100%;
+            background: linear-gradient(to right, #ff4444, #ffaa44, #44ff44);
+            transition: width 0.1s linear;
+            width: 100%;
+        }
+        
+        #stamina-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: bold;
+            text-shadow: 0 0 3px #000;
+        }
+        
+        #guard-indicator {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            transform: translateY(-50%);
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border: 1px solid #666;
+        }
+        
+        #state-display {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 12px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border: 1px solid #666;
+        }
+        
+        #telegraph-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            color: #ff4444;
+            text-shadow: 0 0 10px #ff0000;
+            opacity: 0;
+            transition: opacity 0.1s;
+            font-weight: bold;
+        }
+        
+        #damage-flash {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ff0000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        
+        #tunnel-vision {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, transparent 30%, rgba(0,0,0,0.9) 80%);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        #controls {
+            position: absolute;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            border: 1px solid #666;
+            text-align: center;
+        }
+        
+        .control-line {
+            margin: 3px 0;
+        }
+        
+        #enemy-stamina {
+            position: absolute;
+            top: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+        }
+        
+        #enemy-stamina-bar {
+            width: 100%;
+            height: 15px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #666;
+            position: relative;
+        }
+        
+        #enemy-stamina-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4444ff, #44aaff, #44ffff);
+            transition: width 0.1s linear;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="renderCanvas"></canvas>
+    
+    <div id="ui">
+        <div id="state-display">
+            <div>State: <span id="player-state">IDLE</span></div>
+            <div>Enemy: <span id="enemy-state">IDLE</span></div>
+            <div>Combo: <span id="combo-count">0</span></div>
+        </div>
+        
+        <div id="guard-indicator">
+            <div>GUARD: <span id="guard-zone">NONE</span></div>
+            <div>Drain: <span id="guard-drain">0</span>%</div>
+        </div>
+        
+        <div id="enemy-stamina">
+            <div id="enemy-stamina-bar">
+                <div id="enemy-stamina-fill"></div>
+            </div>
+        </div>
+        
+        <div id="stamina-container">
+            <div id="stamina-bar">
+                <div id="stamina-fill"></div>
+                <div id="stamina-text">100</div>
+            </div>
+        </div>
+        
+        <div id="telegraph-indicator">!</div>
+        <div id="damage-flash"></div>
+        <div id="tunnel-vision"></div>
+        
+        <div id="controls">
+            <div class="control-line">LEFT CLICK: Arm Attack | RIGHT CLICK: Leg Attack</div>
+            <div class="control-line">HOLD Q: Guard Head | HOLD E: Guard Upper | HOLD R: Guard Lower</div>
+            <div class="control-line">W/S: Forward/Back | A/D: Strafe | SHIFT: Dodge</div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
